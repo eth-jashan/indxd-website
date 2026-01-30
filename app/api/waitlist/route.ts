@@ -30,11 +30,11 @@ export async function POST(request: NextRequest) {
         email: email.toLowerCase().trim(),
         source,
         referrer,
-        utm_source,
-        utm_medium,
-        utm_campaign,
-        ip_address: ip,
-        user_agent: userAgent,
+        utm_source: utm_source??'',
+        utm_medium: utm_medium??'',
+        utm_campaign: utm_campaign??'',
+        ip_address: ip??'',
+        user_agent: userAgent??'',
       })
       .select("id, email")
       .single();
